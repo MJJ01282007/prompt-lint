@@ -412,7 +412,7 @@ python -m unittest discover -s tests -v     # 31 个用例
 
 覆盖：负面词不误报、否定分句剥离、四类资产的必填项、景别白名单与重复、时长合计容差、视频时长与运镜、JSON 输出结构、表格 CJK 宽度对齐、纯文本模式、非影视 ruleset（`examples/rules-ui.json` + `ui-good.json` / `ui-bad.json`）、`check-text` 的 CLI 入口。
 
-CI：`.github/workflows/test.yml`，Python 3.9 / 3.10 / 3.11 / 3.12 矩阵跑单测与三条 smoke 命令。
+CI：`ci/test.yml` 是一份现成的 GitHub Actions 配置（Python 3.9 / 3.10 / 3.11 / 3.12 矩阵跑单测与三条 smoke 命令），想启用就 `mkdir -p .github/workflows && cp ci/test.yml .github/workflows/` 后提交即可。
 
 ## 十、局限
 
