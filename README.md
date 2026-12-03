@@ -425,3 +425,14 @@ CI：`ci/test.yml` 是一份现成的 GitHub Actions 配置（Python 3.9 / 3.10 
 ---
 
 MIT License · Copyright (c) 2026 MJJ01282007
+
+## 相关项目
+
+同系列的独立小工具，每个都能单独用：
+
+| 项目 | 干什么 |
+| --- | --- |
+| [prompt-qa](https://github.com/MJJ01282007/prompt-qa) | 提示词可执行性检查：矛盾、说明性文字、重复词、超长句 |
+| [prompt-studio](https://github.com/MJJ01282007/prompt-studio) | 把长文本拆成结构化提示词（Flask + PWA + 安卓壳） |
+
+本项目的定位：提示词规则体检：风格冲突、要素缺失、否定堆叠、占位符。
