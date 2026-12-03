@@ -1,0 +1,39 @@
+{
+  "project": "SaaS 后台 · 登录页视觉稿（不合格样例，配合 rules-ui.json）",
+  "assets": [
+    {
+      "id": "U01",
+      "type": "char",
+      "name": "登录页",
+      "aliases": "login,登录",
+      "desc_zh": "暗黑主题配浅色卡片的登录页主视觉，拟物风格按钮，高光渐变加内阴影，写实材质贴图",
+      "negative": "",
+      "style_lock": ""
+    },
+    {
+      "id": "U02",
+      "type": "scene",
+      "name": "背景",
+      "desc_zh": "一片蓝色渐变",
+      "negative": "3D"
+    },
+    {
+      "id": "U03",
+      "type": "prop",
+      "name": "图标",
+      "desc_zh": "手持状态下的设置图标，png 格式",
+      "negative": "写实"
+    }
+  ],
+  "shots": [
+    { "no": 1, "shot_size": "首屏", "dur": 1.0, "desc": "登录表单" },
+    { "no": 2, "shot_size": "首屏", "dur": 1.0, "desc": "表单校验提示" },
+    { "no": 3, "shot_size": "海报", "dur": 0.2, "desc": "品牌插画全屏" }
+  ],
+  "total_sec": 3.5,
+  "video": {
+    "text": "按钮无限循环闪烁，右上角加水印",
+    "move": "自动循环旋转",
+    "duration": 0.4
+  }
+}

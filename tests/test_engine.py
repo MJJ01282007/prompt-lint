@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """单元测试：python -m unittest discover -s tests -v"""
+import contextlib
 import io
 import json
 import os
@@ -146,6 +147,83 @@ class TestReport(unittest.TestCase):
         self.assertIn('中文', t)
         widths = set(report._w(l) for l in t.split('\n'))
         self.assertEqual(len(widths), 1, '每行显示宽度应一致')
+
+class TestTextMode(unittest.TestCase):
+    """纯文本模式（check-text）：不检查结构，只跑词表。"""
+
+    def test_hits(self):
+        issues = engine.check_text('写实照片质感，画面右上角加文字水印，人物奔跑', TEXTS, LIMITS)
+        codes = [i.code for i in issues]
+        for code in ('R9', 'X1', 'R2'):
+            self.assertIn(code, codes)
+
+    def test_clean_text_passes(self):
+        self.assertEqual(engine.check_text('赛璐璐平涂，暖侧光，缓慢推镜', TEXTS, LIMITS), [])
+
+    def test_negative_clause_ignored(self):
+        issues = engine.check_text('赛璐璐平涂，不要出现文字水印', TEXTS, LIMITS)
+        self.assertFalse([i for i in issues if i.code == 'X1'])
+
+    def test_length_limit(self):
+        texts, limits = rules.load_texts()
+        limits = dict(limits)
+        limits['text'] = 5
+        issues = engine.check_text('赛璐璐平涂平涂平涂', texts, limits)
+        self.assertTrue([i for i in issues if i.code == 'R6'])
+
+
+class TestUiRuleset(unittest.TestCase):
+    """非影视 ruleset：同一套 check 函数，换成 UI 领域的词表与措辞。"""
+
+    def setUp(self):
+        self.texts, self.limits = rules.load_texts(
+            os.path.join(ROOT, 'examples', 'rules-ui.json'))
+
+    def test_ruleset_loaded(self):
+        self.assertEqual(self.limits['char'], 120)
+        self.assertIn('拟物', self.texts['bad_style'])
+        self.assertEqual(self.texts['labels']['lower']['name'], '配色')
+
+    def test_ui_good_passes(self):
+        issues = engine.check_story(load('ui-good.json'), self.texts, self.limits)
+        self.assertEqual(issues, [], repr([i.as_dict() for i in issues]))
+
+    def test_ui_bad_flags_conflict(self):
+        issues = engine.check_story(load('ui-bad.json'), self.texts, self.limits)
+        codes = [i.code for i in issues]
+        self.assertIn('R21', codes)
+        self.assertIn('R7', codes)
+        self.assertEqual(engine.grade(issues), 'bad')
+
+
+class TestCli(unittest.TestCase):
+    def test_check_text_reads_stdin(self):
+        from promptlint import __main__ as cli
+        old_stdin = sys.stdin
+        sys.stdin = io.StringIO('写实照片质感，人物奔跑')
+        buf = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf):
+                code = cli.main(['check-text'])
+        finally:
+            sys.stdin = old_stdin
+        self.assertEqual(code, 1)
+        self.assertIn('R9', buf.getvalue())
+
+    def test_check_text_file(self):
+        from promptlint import __main__ as cli
+        path = os.path.join(HERE, 'tmp_note.txt')
+        with io.open(path, 'w', encoding='utf-8') as f:
+            f.write('雨夜巷口，人物静止，缓慢推镜')
+        try:
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                code = cli.main(['check-text', path])
+        finally:
+            os.remove(path)
+        self.assertEqual(code, 0)
+        self.assertIn('通过', buf.getvalue())
+
 
 if __name__ == '__main__':
     unittest.main()
