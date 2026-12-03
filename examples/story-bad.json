@@ -1,0 +1,42 @@
+{
+  "project": "雨夜追击 · 第 1 集",
+  "assets": [
+    {
+      "id": "C01",
+      "type": "char",
+      "name": "林默",
+      "aliases": "小默，阿默",
+      "desc_zh": "成年男性，30 岁上下，短寸头，穿黑色风衣，嘴唇偏薄，鼻梁挺直，厚涂写实质感，站在雨里回头看",
+      "negative": "",
+      "style_lock": ""
+    },
+    {
+      "id": "S01",
+      "type": "scene",
+      "name": "老城区巷口",
+      "desc_zh": "他站在巷口等着，远处有人影晃动",
+      "negative": "3D",
+      "style_lock": ""
+    },
+    {
+      "id": "P01",
+      "type": "prop",
+      "name": "旧雨伞",
+      "desc_zh": "一把手持的黑色长柄伞，伞骨有点弯",
+      "negative": "写实",
+      "style_lock": ""
+    }
+  ],
+  "shots": [
+    { "no": 1, "shot_size": "中景", "dur": 4, "desc": "林默撑伞站在巷口" },
+    { "no": 2, "shot_size": "中景", "dur": 4, "desc": "他抬头看招牌" },
+    { "no": 3, "shot_size": "双人中景", "dur": 3, "desc": "两人对峙" },
+    { "no": 4, "shot_size": "特写", "dur": "三秒", "desc": "伞尖滴水" }
+  ],
+  "total_sec": 15,
+  "video": {
+    "text": "雨夜巷口，人物缓慢回头，画面右上角加文字水印",
+    "move": "缓慢环绕",
+    "duration": 8
+  }
+}

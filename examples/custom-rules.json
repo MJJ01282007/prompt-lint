@@ -1,0 +1,8 @@
+{
+  "_comment": "示例：只覆盖想改的键，其余保持默认。用法 --rules examples/custom-rules.json",
+  "bad_style": ["3d", "写实", "照片", "赛博", "蒸汽朋克"],
+  "char": 60,
+  "scene": 50,
+  "dur_allowed": [4, 8],
+  "name_min_han": 2
+}
